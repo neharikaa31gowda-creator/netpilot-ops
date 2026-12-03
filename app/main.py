@@ -161,6 +161,15 @@ async def startup():
         probing_mod.seed_targets(db)
     finally:
         db.close()
+    # The sample capture is a binary file that cannot be pushed through the
+    # GitHub contents API, so regenerate it on first boot if it is missing.
+    sample_path = os.path.join(BASE_DIR, "data", "sample.pcap")
+    if not os.path.exists(sample_path):
+        try:
+            os.makedirs(os.path.dirname(sample_path), exist_ok=True)
+            pcap_mod.generate_sample_pcap(sample_path)
+        except Exception:
+            pass
     _stop_event = asyncio.Event()
     asyncio.create_task(monitor_mod.monitor_loop(
         SessionLocal, manager.broadcast, interval_s=30, stop_event=_stop_event))
