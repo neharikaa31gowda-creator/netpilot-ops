@@ -2,6 +2,8 @@
 
 I built a network operations centre for a lab network I designed — a digital twin with real routing maths, real live measurements, and a real link to NetPilot for building the lab for real.
 
+**Live demo:** https://netpilot-ops-production.up.railway.app/ — sign in with the demo account (demo@netpilot-ops.app / demo1234).
+
 ## What it is
 
 A FastAPI + SQLite app with a dark NOC dashboard. The twin has 6 routers across 2 OSPF areas and 2 BGP autonomous systems (AS 65001 with a route reflector, AS 65002), switches, a firewall and 4 hosts. I can toggle links down and watch it reconverge, trace paths, inspect RIBs, and validate changes before applying them.
