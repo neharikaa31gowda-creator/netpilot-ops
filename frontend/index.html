@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetPilot Ops Center — Network Operations Platform</title>
+<meta name="description" content="NetPilot Ops Center: digital-twin network operations — topology, OSPF/BGP routing, probing, flows, PCAP analysis, configs, alerts and change validation.">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<!-- ================= LOGIN ================= -->
+<div id="login-screen" class="login-screen" hidden>
+  <div class="login-card">
+    <div class="login-logo"><span class="logo-mark">▚</span> NetPilot <span class="logo-accent">Ops Center</span></div>
+    <p class="login-sub">Network operations platform &middot; digital-twin lab</p>
+    <form id="login-form" autocomplete="on">
+      <label for="login-email">Email</label>
+      <input id="login-email" name="username" type="email" required placeholder="you@example.com" autocomplete="username">
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" required placeholder="••••••••" autocomplete="current-password">
+      <div id="login-error" class="form-error" role="alert" hidden></div>
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign in</button>
+      <button type="button" class="btn btn-ghost btn-block" id="demo-fill">Use demo account</button>
+      <p class="demo-hint">Demo: <code>demo@netpilot-ops.app</code> / <code>demo1234</code></p>
+    </form>
+    <p class="login-foot">Topology, routing &amp; flows in this lab are a simulated digital twin. Live probing targets real hosts.</p>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="app-shell" class="app-shell" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-mark">▚</span> NetPilot <span class="logo-accent">Ops</span></div>
+    <nav class="nav" id="main-nav" aria-label="Primary">
+      <a href="#/dashboard" data-route="dashboard"><span class="nav-ico">▦</span> Dashboard</a>
+      <a href="#/topology" data-route="topology"><span class="nav-ico">◈</span> Topology</a>
+      <a href="#/probing" data-route="probing"><span class="nav-ico">◉</span> Probing</a>
+      <a href="#/routing" data-route="routing"><span class="nav-ico">⇄</span> Routing</a>
+      <a href="#/flows" data-route="flows"><span class="nav-ico">≋</span> Flows</a>
+      <a href="#/pcap" data-route="pcap"><span class="nav-ico">▤</span> PCAP Analysis</a>
+      <a href="#/configs" data-route="configs"><span class="nav-ico">≣</span> Configs</a>
+      <a href="#/alerts" data-route="alerts"><span class="nav-ico">⚠</span> Alerts <span class="nav-badge" id="nav-alert-badge" hidden></span></a>
+      <a href="#/changes" data-route="changes"><span class="nav-ico">✓</span> Changes</a>
+      <a href="#/netpilot" data-route="netpilot"><span class="nav-ico">⬡</span> NetPilot</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="ws-status"><span class="dot" id="ws-dot"></span><span id="ws-label">Live feed: off</span></div>
+      <div class="user-line"><span id="user-email">—</span></div>
+      <button class="btn btn-ghost btn-block" id="logout-btn" type="button">Log out</button>
+      <p class="sidebar-note">Digital twin — simulated lab.<br>Probing targets are real hosts.</p>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div class="topbar-right">
+        <span class="health-pill" id="health-pill"><span class="dot dot-amber"></span> checking…</span>
+        <span class="clock" id="live-clock" title="Local time">--:--:--</span>
+        <span class="conn" title="API connection"><span class="dot dot-green" id="conn-dot"></span><span id="conn-label">API</span></span>
+      </div>
+    </header>
+    <main id="view" class="view" aria-live="polite"></main>
+    <footer class="app-footer">NetPilot Ops Center &middot; topology, routing &amp; flows are a simulated digital twin &middot; probing is live against real hosts</footer>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
